@@ -74,38 +74,53 @@ export interface SiteInfo {
   // use e.g. ["LocalBusiness", "ProfessionalService"]. A mobile business
   // also sets mobileVet + serviceAreaOfCoverage (→ areaServed).
   businessSchemaType?: string | string[];
+  // Google Tag Manager container id (e.g. "GTM-XXXXXXX"). BaseLayout loads it when set.
+  gtmId?: string;
+  // Thin promo bar above the header (Webflow "info side bar"). Omit to hide it.
+  announcement?: { text: string; linkText?: string; href?: string };
+  // Header "Pet portal" button and For Pet Owners menu item (Webflow navbar).
+  petPortalUrl?: string;
+  // "Order Food and Meds" nav item — the practice's online pharmacy.
+  pharmacyUrl?: string;
 }
 
-// Placeholder example data — replace during client intake. Kept non-empty
-// so components/pages have something real to render while the skeleton is
-// being built and reviewed.
+// Fetch A Vet (Bluffton SC, mobile practice) — from the live Webflow site (site
+// 616eeed2d0b12c47fb0745c9), 2026-11-29. There is no Practice Information CMS collection on this
+// site: everything is static markup. The site SHOWS (843) 580-6209 and every call link dials
+// +18447512398 (the tracking number). Mobile vet: no street address anywhere on live — the
+// contact block lists the service area instead. Live shows no email (only a template
+// info@domain.com placeholder in a hidden modal).
+// googleWidgetId: Fetch A Vet's own Google listing (the live review popup's writereview link);
+// the live pill's widget id (ChIJTYy6htPlk2sRJioV6CHffxU) belongs to an unrelated business.
 export const siteInfo: SiteInfo = {
-  practiceName: "[Practice Name]",
-  phoneNumber: "(000) 000-0000",
-  email: "hello@example.com",
-  address: "123 Main St",
-  addressLine2: "[City, ST 00000]",
-  bookingUrl: "/appointment-request",
-  bookingLabel: "Book Now",
-  cityState: "[City, ST]",
-  hours: "<p>Mon&ndash;Fri: 8am&ndash;6pm<br>Sat: 9am&ndash;1pm<br>Sun: Closed</p>",
-  // Exactly 160 characters — replace during client intake with real copy.
-  footerAbout:
-    "[Practice Name] provides compassionate, high-quality veterinary care for dogs, cats, and other companion animals throughout [City, ST] and the surrounding area.",
-  // Example values — replace during client intake. Kept non-empty (same
-  // reasoning as the other placeholder fields above) so ReputationWidget's
-  // "leave a public review" stage actually has links to render instead of
-  // silently filtering all three out.
-  googleReviewsLink: "https://g.page/r/example/review",
-  facebookReviewsLink: "https://www.facebook.com/example/reviews",
-  yelpReviewLink: "https://www.yelp.com/biz/example",
-  googleRating: 4.8, // example value — matches the real V2 export's placeholder rating
-  googleReviewCount: 120, // example value only, not sourced from anywhere real
-  url: "https://example.com", // REPLACE with the real domain before launch — see the field comment above
-  // Placeholder mark + wordmark (scripts/generate-logo-placeholders.mjs) —
-  // proves Header's crossfade renders end-to-end. REPLACE both with the
-  // client's real logo files before launch (same public/ paths, or update
-  // these to point at new ones).
-  logoWhite: "/logo-white.svg",
-  logoColor: "/logo-color.svg",
+  practiceName: "Fetch A Vet",
+  phoneNumber: "(843) 580-6209",
+  callTrackingNumber: "+18447512398",
+  addressLine2: "Bluffton, SC",
+  addressLocality: "Bluffton",
+  addressRegion: "SC",
+  showStreetAddress: false,
+  mobileVet: true,
+  serviceAreaOfCoverage:
+    "Bluffton, Hilton Head Island, Okatie, Hardeeville, Ridgeland, Pooler, Richmond Hill, Wilmington Island",
+  businessSchemaType: "VeterinaryCare",
+  bookingUrl: "/make-an-appointment",
+  bookingLabel: "Appointment Request",
+  businessDescription:
+    "Fetch A Vet is a full-service mobile animal hospital with two vehicles serving Bluffton, Hilton Head Island, Okatie, Hardeeville, Beaufort County and Ridgeland.",
+  openingHoursSpecification: [
+    { dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "17:00" },
+  ],
+  hours: "<p>Monday-Friday: 8:00 am - 5:00 pm</p>",
+  mapEmbedLink:
+    "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13497.930027200227!2d-80.8569236!3d32.2450977!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x3e5d9073bf9d12de!2sFetch%20A%20Vet!5e0!3m2!1sen!2sgt!4v1635038283471!5m2!1sen!2sgt",
+  googleReviewsLink: "https://search.google.com/local/writereview?placeid=ChIJZTamrWGJ-4gR3hKdv3OQXT4",
+  facebookReviewsLink: "https://www.facebook.com/FetchAVetSC/reviews/?ref=page_internal",
+  googleRating: 4.8,
+  googleWidgetId: "ChIJZTamrWGJ-4gR3hKdv3OQXT4",
+  cityState: "Bluffton, SC",
+  url: "https://www.fetchavet.com",
+  logoColor: "/images/pages/header/logo.svg",
+  gtmId: "GTM-P943ZN8",
+  pharmacyUrl: "https://fetchavetsc.vetsfirstchoice.com/",
 };
