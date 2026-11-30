@@ -43,6 +43,7 @@
 </script>
 
 <script>
+  import { gfForms } from "../data/forms";
   // Webflow's toggles, arrows and dots are <div role="button" tabindex="0"> (its own markup, which
   // site.css styles by element); Enter and Space activate them like a real button.
   document.addEventListener("keydown", (e) => {
@@ -102,7 +103,15 @@
       if (submit?.dataset.wait) submit.value = submit.dataset.wait;
       try {
         if (!endpoint) throw new Error(`No endpoint configured for form "${form.dataset.form}" (src/data/forms.ts)`);
-        const res = await fetch(endpoint, { method: "POST", body: new FormData(form) });
+        // Gravity Forms forms: send each input under its GF key (src/data/forms.ts gfForms).
+        const map = gfForms[form.dataset.form ?? ""]?.fields;
+        let body = new FormData(form);
+        if (map) {
+          const gf = new FormData();
+          for (const [k, v] of body) if (map[k] && typeof v === "string" && v !== "") gf.append(map[k], v);
+          body = gf;
+        }
+        const res = await fetch(endpoint, { method: "POST", body });
         if (!res.ok) throw new Error(`Form endpoint answered ${res.status}`);
         form.style.display = "none";
         if (done) done.style.display = "block";

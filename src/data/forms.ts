@@ -48,8 +48,39 @@
 // intake, never blocks a build.
 export const gravityFormEmbeds: Record<string, string> = {};
 
-export const formEndpoints: Record<string, string | undefined> = {
-  "appointment-request": undefined,
-  "general-information-request": undefined,
-  "reputation-feedback": undefined,
+// Fetch A Vet replica: the live Webflow forms keep their Webflow markup and post straight to the
+// Gravity Forms REST API (no auth; CORS allowed), as on the Feeling Pawsitive replica. Each form's
+// own input names map to GF "input_<id>" keys (multi-input fields use input_<id>_<n>). The GF forms
+// were made from the [PRACTICE] templates 803/804/806 on 2026-11-30. Already-GF forms on live are
+// iframes in the pages themselves: 79 appointment, 77 new client form, 100/101 careers.
+const GF = "https://onboarding.apexveterinarymarketing.com/wp-json/gf/v2/forms";
+const addr = (prefix: string, id: number) => ({
+  [`${prefix}Street-Address`]: `input_${id}_1`, [`${prefix}Apt---Suite`]: `input_${id}_2`, [`${prefix}City`]: `input_${id}_3`,
+  [`${prefix}State`]: `input_${id}_4`, [`${prefix}Zip-Code`]: `input_${id}_5`,
+});
+const contactFields = { name: "input_1", email: "input_4", Subject: "input_5", "Your-Message": "input_6" };
+export const gfForms: Record<string, { id: number; fields: Record<string, string> }> = {
+  "general-requests": { id: 1080, fields: contactFields }, // Fetch A Vet - General Request Form
+  "client-feedback": { id: 1081, fields: contactFields }, // Fetch A Vet - Client Feedback Form
+  "address-change": { // Fetch A Vet - Change of Address Form
+    id: 1082,
+    fields: { name: "input_1", ...addr("Old-", 10), ...addr("New-", 11), "phone-class": "input_12", Phone: "input_3", email: "input_4", "Efective-Date": "input_13" },
+  },
+  "reputation-feedback": { // Fetch A Vet - How'd We Do? ("What Can We Improve?": modal + /how-we-do)
+    id: 1083,
+    fields: { name: "input_8", "name-2": "input_8", Name: "input_8", "Phone-Number": "input_4", "Phone-Number-2": "input_4", email: "input_5", "email-2": "input_5", Email: "input_5", Message: "input_9", "Message-2": "input_9" },
+  },
+  "new-client": { // Fetch A Vet - New Client Form
+    id: 1084,
+    fields: {
+      name: "input_1", ...addr("", 4), "phone-class": "input_25", Phone: "input_6", email: "input_5",
+      "Pet-s-Name": "input_15", "Pet-s-Age": "input_26", "Pet-s-Breed": "input_17", "Pet-Type": "input_16", "Pet-Gender": "input_19", "Pet-Reproduction": "input_27",
+      "vaccines-current": "input_28", "medical-records": "input_29", "Request-Medical-Records": "input_30", "Former-Veterinary-Practice": "input_31",
+      "transfer-records": "input_32", "Call-for-appointment": "input_33", "Visit-Reason": "input_34", "Special-Requests": "input_35", "Additional-Pets": "input_36", "TOS-Agreement": "input_37",
+    },
+  },
 };
+
+export const formEndpoints: Record<string, string | undefined> = Object.fromEntries(
+  Object.entries(gfForms).map(([key, f]) => [key, `${GF}/${f.id}/submissions`]),
+);
