@@ -5,8 +5,8 @@
 //     with data-modal-target="reputation-widget" (the "How'd We Do?" links) opens it.
 //   - inline: the /howd-we-do page shows the same card in the page ("exterior").
 // Like → happy pug + review links. Dislike → sad pug + feedback form: the agency's
-// Gravity Form when gravityFormEmbeds["reputation-feedback"] is set, otherwise the
-// Webflow form posting to formEndpoints["reputation-feedback"] (src/data/forms.ts).
+// Webflow form posting to formEndpoints["reputation-feedback"] (src/data/forms.ts) when set,
+// otherwise the Gravity Form iframe from gravityFormEmbeds["reputation-feedback"].
 import { getSiteInfo } from "../lib/data/site";
 import GravityFormIframe from "./GravityFormIframe.astro";
 import { formEndpoints, gravityFormEmbeds } from "../data/forms";
@@ -86,7 +86,7 @@ const idp = inline ? "rm-page" : "rm";
     </div>
     <div class="rm-content _3" data-rm-step="3">
       <div class="rm-content-wrapper">
-        {gravityFormEmbeds["reputation-feedback"] ? (
+        {gravityFormEmbeds["reputation-feedback"] && !formEndpoints["reputation-feedback"] ? (
           <div class="rm-gf">
             <div class="rm-modal-header">
               <h2 class="rm-title">What Can We Improve?</h2>

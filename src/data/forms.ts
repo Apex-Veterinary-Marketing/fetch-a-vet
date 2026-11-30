@@ -46,7 +46,11 @@
 // Leave a key out (or empty) and that form renders GravityFormEmbed's
 // placeholder instead — safe to fill these in one at a time during client
 // intake, never blocks a build.
-export const gravityFormEmbeds: Record<string, string> = {};
+export const gravityFormEmbeds: Record<string, string> = {
+  // Fetch A Vet: only the unlinked /how-did-we-do ReputationWidget uses the iframe; the site-wide
+  // ReputationModal keeps its Webflow form, which posts to the same GF form (formEndpoints below).
+  "reputation-feedback": `<iframe src="//onboarding.apexveterinarymarketing.com/gfembed/?f=1083" width="100%" height="500" frameBorder="0" class="gfiframe"></iframe>`,
+};
 
 // Fetch A Vet replica: the live Webflow forms keep their Webflow markup and post straight to the
 // Gravity Forms REST API (no auth; CORS allowed), as on the Feeling Pawsitive replica. Each form's
