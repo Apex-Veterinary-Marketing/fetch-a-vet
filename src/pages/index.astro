@@ -3,8 +3,8 @@
 // webflow-migrations/_tools/astroize.py with ASTROIZE_KEEP_IX=1: markup, ids, class names and the
 // data-w-id / inline IX start styles are Webflow's, so styles/site.css styles it and
 // src/scripts/ix2-lite.ts replays the site's own interactions. SEO title/description are live's.
-// Live quirks kept: the hidden "Rio Grande Veterinary Clinic / Laredo, TX" hero copy (template
-// leftover, not displayed), the "Under construction / Coming soon" gallery tiles. The Hours link dials the
+// The hidden "Rio Grande Veterinary Clinic / Laredo, TX" hero copy (template leftover, a second H1,
+// not displayed) is left out (Armando QA #2/#4); its empty wrapper stays. Live quirks kept: the "Under construction / Coming soon" gallery tiles. The Hours link dials the
 // tracking number (live dials an unrelated (321) 406-1618 — Armando QA #6). Not ported: the hidden (.hide) second hero with its dog video.
 // The hero background video is self-hosted (public/videos), Webflow CDN copy of another site.
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -31,12 +31,7 @@ const tel = phoneHref(site);
 <a href="/services-2" data-w-id="e56b267a-11e2-3252-8af7-fce6c4bc89fd" class="cta-button left w-button">Bluffton Area Services</a></div></div>
 <div data-poster-url="/videos/hero-video-poster.jpg" data-video-urls="/videos/hero-video.mp4,/videos/hero-video.webm" data-autoplay="true" data-loop="true" data-beta-bgvideo-upgrade="false" class="hero-background show w-background-video w-background-video-atom"><video id="e56b267a-11e2-3252-8af7-fce6c4bc8a08-video" autoplay="" loop="" style="background-image:url(&quot;/videos/hero-video-poster.jpg&quot;)" muted="" playsinline="" data-object-fit="cover"><source src="/videos/hero-video.mp4" /><source src="/videos/hero-video.webm" /></video>
 <div class="container-5 w-container">
-<div class="hero-content-2">
-<h1 class="hero-heading-2">Rio Grande Veterinary Clinic</h1>
-<div class="hero-tagline">Laredo, TX</div>
-<div class="cta-wrapper cta-wrapper-flex">
-<a href="#" class="button-7 w-inline-block">
-<div>Contact Us</div></a></div></div></div>
+<div class="hero-content-2"></div></div>
 <Image src={img_asset_2_4x} alt="" widths={[500, 800, 1080, img_asset_2_4x.width]} sizes="(max-width: 479px) 100vw, 300px" class="hero-deco-desktop" />
 <Image src={img_asset_1_3x} alt="" widths={[500, 800, 1080, img_asset_1_3x.width]} sizes="(max-width: 479px) 100vw, 300px" class="hero-deco-mobile" /></div>
 <img src="/images/pages/index/closing-2-alt-white.svg" alt="" class="waves-divider" /></div>
