@@ -117,6 +117,8 @@ const blog = defineCollection({
       // Webflow replica: the CMS item's createdOn. The Webflow blog lists sort by it (newest first)
       // while showing the first-publish date (pubDate), so listings sort by this when it is set.
       createdOn: z.coerce.date().optional(),
+      // Webflow replica: the post has no Webflow "date" field, so live hides the date row on the post page.
+      hideDate: z.boolean().default(false),
     }),
 });
 
