@@ -1,6 +1,6 @@
 ---
-// 404 — the live Webflow 404 page: no header or footer, logo, "404", a short
-// message, Back To Home and the gallery-dog drawing (styled by styles/site.css). The logo isn't a
+// 404 — no header or footer: logo, "404", a short message and Back To Home (styled by
+// styles/site.css; live fetchavet.com serves Webflow's generic 404). The logo isn't a
 // link. Webflow also serves this page for /search (the site has no search page).
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getSiteInfo } from "../lib/data/site";
@@ -18,7 +18,6 @@ const site = await getSiteInfo();
       <div class="mt-1">Oops! The page your are looking for doesn't exist.</div>
       <div class="cti-wrapper"><a href="/" class="button button-white w-button">Back To Home</a></div>
     </div>
-    <div class="_404-graphic"><img src="/images/site/gallery-dog.png" alt="" width="594" height="267" /></div>
   </div>
 </BaseLayout>
 

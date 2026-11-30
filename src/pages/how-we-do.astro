@@ -1,0 +1,241 @@
+---
+// how-we-do.astro: the live Webflow page converted by webflow-migrations/_tools/astroize.py
+// (Fetch A Vet, 2026-11-29, ASTROIZE_KEEP_IX=1) — Webflow markup, copy, data-w-id and inline IX start
+// styles kept as-is: styles/site.css styles it, src/scripts/ix2-lite.ts replays the interactions.
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { formEndpoints } from "../data/forms";
+import img_puppy_1 from "../assets/pages/how-we-do/puppy-1.png";
+import img_puppy_neutral from "../assets/pages/how-we-do/puppy-neutral.png";
+import img_puppy_sad from "../assets/pages/how-we-do/puppy-sad.png";
+import img_review_us from "../assets/pages/how-we-do/review-us.jpg";
+import { getSiteInfo } from "../lib/data/site";
+import { phoneHref } from "../lib/utils/phone";
+const tel = phoneHref(await getSiteInfo());
+---
+
+<BaseLayout title={"How'd we do"} titleTemplate="full" wfPage="6451365358503419cdc0627c" description={"Dr. Jessica Foster Is A Highly-rated, experienced, Doctor! Our Staff Treats Your Pet Like One Of Their Own. Call Us Today & Schedule Your Appointment."}>
+<div class="main-wrapper">
+<div class="page-header">
+<div class="container">
+<h1>How&#x27;d we do</h1></div>
+<img src="/images/pages/how-we-do/closing-2-alt-white.svg" alt="" class="waves-divider" />
+<img src="/images/pages/how-we-do/closing-2-alt-mobile.svg" alt="" class="waves-divider waves-divider-mobile" /></div>
+<div class="generic-section">
+<div class="how-we-are-ding">
+<div class="cta-section-hwd">
+<div class="cta-section-wrapper">
+<div data-w-id="45d0d71d-2b00-a68a-c67f-b64e80d1b1c4" style="opacity:0" class="container slide-in-2 w-container">
+<div class="compound-title">
+<div class="pre-title">Tell us how&#x27;d we do</div>
+<h2 class="section-title">Please choose your area</h2></div></div></div>
+<img src="/images/pages/how-we-do/wave.svg" alt="wave background" class="waves-divider" /></div>
+<div data-current="Tab 1" data-easing="ease" data-duration-in="300" data-duration-out="100" class="tabs w-tabs">
+<div class="tabs-menu w-tab-menu">
+<a data-w-tab="Tab 1" class="nav-action-button nav-action-button-red areas-button w-inline-block w-tab-link w--current">
+<div>Bluffton</div></a>
+<a data-w-tab="Tab 2" class="nav-action-button nav-action-button-red areas-button w-inline-block w-tab-link">
+<div>Savannah</div></a></div>
+<div class="tabs-content w-tab-content">
+<div data-w-tab="Tab 1" class="w-tab-pane w--tab-active">
+<div class="container">
+<div class="rm-modal alt">
+<img src="/images/pages/how-we-do/cancel.svg" alt="Close" class="close" />
+<Image src={img_puppy_1} alt="" class="rm-pet neutral" />
+<Image src={img_puppy_neutral} alt="Pug Happy" class="rm-pet happy" />
+<Image src={img_puppy_sad} alt="Pug Sad" class="rm-pet sad" />
+<div class="rm-modal-wrapper">
+<div class="rm-content _1">
+<div class="rm-content-wrapper">
+<div class="rm-modal-header">
+<div class="area-pretitle">bluffon area</div>
+<h2 class="rm-title">Tell us how we are doing?</h2></div>
+<div class="rm-options-flex">
+<div class="rm-options-column-half">
+<a href="#" class="rm-options-link-block like w-inline-block">
+<img src="/images/pages/how-we-do/paw-like.svg" alt="Like" class="rm-options-image" />
+<div class="rm-options-description">Like</div>
+<img src="/images/pages/how-we-do/like-hand.svg" alt="" class="rm-option-deco-1" />
+<img src="/images/pages/how-we-do/like-heart.svg" alt="" class="rm-option-deco-2" />
+<img src="/images/pages/how-we-do/like-star.svg" alt="" class="rm-option-deco-3" /></a></div>
+<div class="rm-options-column-half">
+<a href="#" class="rm-options-link-block dislike w-inline-block">
+<img src="/images/pages/how-we-do/paw-dislike.svg" alt="Dislike" class="rm-options-image" />
+<img src="/images/pages/how-we-do/dislike-cross.svg" alt="" class="rm-option-deco-3" />
+<img src="/images/pages/how-we-do/dislike-sad.svg" alt="" class="rm-option-deco-2" />
+<img src="/images/pages/how-we-do/dislike-hand.svg" alt="" class="rm-option-deco-1" />
+<div class="rm-options-description">Dislike</div></a></div></div></div></div>
+<div class="rm-content _2">
+<div class="rm-content-wrapper">
+<div class="rm-modal-header">
+<h2 class="rm-title">Thank You Hooman!!</h2>
+<div class="rm-tagline">Can you please be more specific and leave us a review on your preferred platform.</div></div>
+<div class="rm-options-flex">
+<div class="rm-options-column-third">
+<a href="https://search.google.com/local/writereview?placeid=ChIJZTamrWGJ-4gR3hKdv3OQXT4" target="_blank" class="rm-social-link-block w-inline-block">
+<div class="rm-social-icon-wrapper">
+<img src="/images/pages/how-we-do/google-white.svg" alt="Google" class="rm-social-icon" /></div>
+<div class="rm-options-description small">Leave a review on <strong>Google →</strong></div></a></div>
+<div class="rm-options-column-third">
+<a href="https://www.facebook.com/FetchAVetSC/reviews/?ref=page_internal" target="_blank" class="rm-social-link-block w-inline-block">
+<div class="rm-social-icon-wrapper facebook">
+<img src="/images/pages/how-we-do/facebook-white.svg" alt="Facebook" class="rm-social-icon" /></div>
+<div class="rm-options-description small">Leave a review on <strong>Facebook →</strong></div></a></div>
+<div class="rm-options-column-third hide">
+<a href="#" target="_blank" class="rm-social-link-block w-inline-block">
+<div class="rm-social-icon-wrapper yelp">
+<img src="/images/pages/how-we-do/yelp-white.svg" alt="Yelp" class="rm-social-icon" /></div>
+<div class="rm-options-description small">Leave a review on <strong>Yelp →</strong></div></a></div></div></div></div>
+<div class="rm-content _3 show">
+<div class="rm-content-wrapper">
+<div class="w-form">
+<form id="wf-form-Reputation-Management" name="wf-form-Reputation-Management" data-form="reputation-feedback" data-endpoint={formEndpoints["reputation-feedback"]}>
+<div class="rm-modal-header">
+<h2 class="rm-title">What Can We Improve?</h2>
+<div class="rm-tagline">Please tell us what we can improve. We love to hear from our clients. Please let us know if there are any areas that you think we could improve upon.</div></div>
+<div class="rm-form-flex">
+<div class="rm-form-column">
+<div class="field-group">
+<input class="text-field w-input" maxlength="256" name="name-2" placeholder="Name" type="text" id="name-2" required /></div>
+<div class="field-group">
+<input class="text-field w-input" maxlength="256" name="Phone-Number-2" placeholder="Phone Number" type="text" id="Phone-Number-2" required /></div>
+<div class="field-group">
+<input class="text-field w-input" maxlength="256" name="email-2" placeholder="Email" type="email" id="email-2" required /></div></div>
+<div class="rm-form-column">
+<div class="field-group">
+<textarea id="Message-2" name="Message-2" maxlength="5000" placeholder="Message" class="textarea w-input"></textarea></div>
+<div class="recaptcha-wrapper">
+<div data-sitekey="6LepOiUqAAAAALeuUXynl3JDOvNj4oL8WTjYfOJo" class="w-form-formrecaptcha g-recaptcha g-recaptcha-error g-recaptcha-disabled"></div></div>
+<input type="submit" data-wait="Please wait..." class="submit w-button" value="Submit" /></div></div></form>
+<div class="w-form-done">
+<div>Thank you! Your submission has been received!</div></div>
+<div class="error-message w-form-fail">
+<div>Oops! Something went wrong while submitting the form.</div></div></div></div></div></div></div></div></div>
+<div data-w-tab="Tab 2" class="w-tab-pane">
+<div class="container">
+<div class="rm-modal alt">
+<img src="/images/pages/how-we-do/cancel.svg" alt="Close" class="close" />
+<Image src={img_puppy_1} alt="" class="rm-pet neutral right" />
+<Image src={img_puppy_neutral} alt="Pug Happy" class="rm-pet happy" />
+<Image src={img_puppy_sad} alt="Pug Sad" class="rm-pet sad" />
+<div class="rm-modal-wrapper">
+<div class="rm-content _1">
+<div class="rm-content-wrapper">
+<div class="rm-modal-header">
+<div class="area-pretitle">savannah area</div>
+<h2 class="rm-title">Tell us how we are doing?</h2></div>
+<div class="rm-options-flex">
+<div class="rm-options-column-half">
+<a href="#" class="rm-options-link-block like w-inline-block">
+<img src="/images/pages/how-we-do/paw-like.svg" alt="Like" class="rm-options-image" />
+<div class="rm-options-description">Like</div>
+<img src="/images/pages/how-we-do/like-hand.svg" alt="" class="rm-option-deco-1" />
+<img src="/images/pages/how-we-do/like-heart.svg" alt="" class="rm-option-deco-2" />
+<img src="/images/pages/how-we-do/like-star.svg" alt="" class="rm-option-deco-3" /></a></div>
+<div class="rm-options-column-half">
+<a href="#" class="rm-options-link-block dislike w-inline-block">
+<img src="/images/pages/how-we-do/paw-dislike.svg" alt="Dislike" class="rm-options-image" />
+<img src="/images/pages/how-we-do/dislike-cross.svg" alt="" class="rm-option-deco-3" />
+<img src="/images/pages/how-we-do/dislike-sad.svg" alt="" class="rm-option-deco-2" />
+<img src="/images/pages/how-we-do/dislike-hand.svg" alt="" class="rm-option-deco-1" />
+<div class="rm-options-description">Dislike</div></a></div></div></div></div>
+<div class="rm-content _2">
+<div class="rm-content-wrapper">
+<div class="rm-modal-header">
+<h2 class="rm-title">Thank You Hooman!!</h2>
+<div class="rm-tagline">Can you please be more specific and leave us a review on your preferred platform.</div></div>
+<div class="rm-options-flex">
+<div class="rm-options-column-third">
+<a href="https://g.page/r/CZfmrHs3sI7nEAI/review" target="_blank" class="rm-social-link-block w-inline-block">
+<div class="rm-social-icon-wrapper">
+<img src="/images/pages/how-we-do/google-white.svg" alt="Google" class="rm-social-icon" /></div>
+<div class="rm-options-description small">Leave a review on <strong>Google →</strong></div></a></div>
+<div class="rm-options-column-third">
+<a href="https://www.facebook.com/FetchAVetSC/reviews/?ref=page_internal" target="_blank" class="rm-social-link-block w-inline-block">
+<div class="rm-social-icon-wrapper facebook">
+<img src="/images/pages/how-we-do/facebook-white.svg" alt="Facebook" class="rm-social-icon" /></div>
+<div class="rm-options-description small">Leave a review on <strong>Facebook →</strong></div></a></div>
+<div class="rm-options-column-third hide">
+<a href="#" target="_blank" class="rm-social-link-block w-inline-block">
+<div class="rm-social-icon-wrapper yelp">
+<img src="/images/pages/how-we-do/yelp-white.svg" alt="Yelp" class="rm-social-icon" /></div>
+<div class="rm-options-description small">Leave a review on <strong>Yelp →</strong></div></a></div></div></div></div>
+<div class="rm-content _3">
+<div class="rm-content-wrapper">
+<div class="w-form">
+<form id="wf-form-Reputation-Management" name="wf-form-Reputation-Management">
+<div class="rm-modal-header">
+<h2 class="rm-title">What Can We Improve?</h2>
+<div class="rm-tagline">Please tell us what we can improve. We love to hear from our clients. Please let us know if there are any areas that you think we could improve upon.</div></div>
+<div class="rm-form-flex">
+<div class="rm-form-column">
+<div class="field-group">
+<input class="text-field w-input" maxlength="256" name="name-2" placeholder="Name" type="text" id="name-2" required /></div>
+<div class="field-group">
+<input class="text-field w-input" maxlength="256" name="Phone-Number-2" placeholder="Phone Number" type="text" id="Phone-Number-2" required /></div>
+<div class="field-group">
+<input class="text-field w-input" maxlength="256" name="email-2" placeholder="Email" type="email" id="email-2" required /></div></div>
+<div class="rm-form-column">
+<div class="field-group">
+<textarea id="Message-2" name="Message-2" maxlength="5000" placeholder="Message" class="textarea w-input"></textarea></div>
+<div class="recaptcha-wrapper">
+<div data-sitekey="6LepOiUqAAAAALeuUXynl3JDOvNj4oL8WTjYfOJo" class="w-form-formrecaptcha g-recaptcha g-recaptcha-error g-recaptcha-disabled"></div></div>
+<input type="submit" data-wait="Please wait..." class="submit w-button" value="Submit" /></div></div></form>
+<div class="w-form-done">
+<div>Thank you! Your submission has been received!</div></div>
+<div class="error-message w-form-fail">
+<div>Oops! Something went wrong while submitting the form.</div></div></div></div></div></div></div></div></div></div></div></div></div>
+<div data-w-id="f9995cf6-3eea-9634-3795-d0c700c06bf4" style="opacity:0" class="generic-section"></div>
+<div class="cta-section">
+<div class="cta-section-wrapper">
+<div data-w-id="22d3590e-f42c-e639-adaf-ba77ae76293e" class="container slide-in-2 w-container">
+<div class="compound-title">
+<div class="pre-title">Do you need a pet check-up in Bluffton, SC</div>
+<h2 class="section-title">Don’t Wait, Schedule Today!</h2></div>
+<div class="cta-wrapper cta-wrapper-center">
+<a href="/make-an-appointment" class="button button-cta w-button">Request Info</a></div></div></div>
+<img src="/images/pages/how-we-do/wave.svg" alt="wave background" class="waves-divider" /></div>
+<div class="reviews-section">
+<div class="container container-wide w-container">
+<div class="compound-title">
+<h2 class="section-title section-title-white section-title-white-shadow slide-in-3">Leave Us a Review</h2>
+<Image src={img_review_us} alt="" class="review-slide-authors-image" />
+<img src="/images/pages/how-we-do/stars.svg" alt="5 Stars" class="review-slide-arrows" /></div>
+<div class="cta-wrapper cta-wrapper-center slide-in-4">
+<a href="#" target="_blank" class="button button-cta rm-trigger w-button">Write A Review</a></div></div></div>
+<div id="Office-Hours" class="filled-section">
+<div class="container w-container">
+<div class="location-wrapper">
+<div class="location-column location-content-wrapper">
+<div class="compound-title compound-title-left">
+<div class="pre-title dark">High-Touch, Quality <br />Care For Your Pet</div>
+<h2 class="section-title">Contact Us Today!</h2>
+<div class="section-title-line-divider dark"></div></div>
+<div class="location-info-wrapper">
+<div class="location-info-column">
+<div class="location-info-block">
+<h3 class="location-info-block-title">Phone</h3>
+<a href={tel} class="location-info-block-link w-inline-block">
+<div>(843) 580-6209</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Service Area</h3>
+<a href="#" target="_blank" class="location-info-block-link w-inline-block">
+<div>Bluffton, Hilton Head Island, Okatie, Hardeeville, Ridgeland, Pooler, Richmond Hill, and Wilmington Island.<br /></div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Hours</h3>
+<a href={tel} class="location-info-block-link w-inline-block">
+<div>Monday-Friday: 8:00 am - 5:00 pm<br /></div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Follow Us</h3>
+<div class="home-meet-social-wrapper left">
+<a href="https://www.facebook.com/FetchAVetSC" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/how-we-do/facebook-white.svg" alt="facebook icon" class="social-icon-image" /></a>
+<a href="https://www.linkedin.com/in/jessica-forster-392b84b1" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/how-we-do/linkedin-white.svg" alt="" class="social-icon-image" /></a>
+<a href="https://goo.gl/maps/SuCDEr28a5zehHcx7" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/how-we-do/google-white.svg" alt="google icon" class="social-icon-image" /></a></div></div></div></div></div>
+<div class="location-column location-column-map">
+<div class="map-html-embed w-embed w-iframe"><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13497.930027200227!2d-80.8569236!3d32.2450977!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x3e5d9073bf9d12de!2sFetch%20A%20Vet!5e0!3m2!1sen!2sgt!4v1635038283471!5m2!1sen!2sgt" width="100%" height="450" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0" title="Location Map"></iframe></div></div>
+<div class="location-column location-column-map hide">
+<div class="map-html-embed w-embed w-iframe"><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d182041.58107735592!2d-81.16316186261575!3d32.02647891239369!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xe78eb0377bace697!2sFetch%20A%20Vet!5e0!3m2!1ses!2sar!4v1671740610811!5m2!1ses!2sar" width="100%" height="450" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0" title="Location Map"></iframe></div></div></div></div></div></div>
+</BaseLayout>

@@ -4,8 +4,8 @@
 // data-w-id / inline IX start styles are Webflow's, so styles/site.css styles it and
 // src/scripts/ix2-lite.ts replays the site's own interactions. SEO title/description are live's.
 // Live quirks kept: the hidden "Rio Grande Veterinary Clinic / Laredo, TX" hero copy (template
-// leftover, not displayed), the "Under construction / Coming soon" gallery tiles, the Hours link
-// that dials (321) 406-1618. Not ported: the hidden (.hide) second hero with its dog video.
+// leftover, not displayed), the "Under construction / Coming soon" gallery tiles. The Hours link dials the
+// tracking number (live dials an unrelated (321) 406-1618 — Armando QA #6). Not ported: the hidden (.hide) second hero with its dog video.
 // The hero background video is self-hosted (public/videos), Webflow CDN copy of another site.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
@@ -20,7 +20,7 @@ const site = await getSiteInfo();
 const tel = phoneHref(site);
 ---
 
-<BaseLayout title={"High-Quality Mobile Vet Hospital in Bluffton, SC I Fetch A Vet"} titleTemplate="full" description={"Did You Search For \"Mobile Vet Near Me\"? We've Got You Covered. Fetch A Vet Has Quality Vet Care In Bluffton."} breadcrumb={"Home"} wfPage="645136535850340b4ec0621b">
+<BaseLayout title={"High-Quality Mobile Vet Hospital in Bluffton, SC I Fetch A Vet"} titleTemplate="full" description={"Did You Search For \"Mobile Vet Near Me\"? We've Got You Covered. Fetch A Vet Has Quality Vet Care In Bluffton."} breadcrumb={"Home"} wfPage="645136535850340b4ec0621b" home>
 <div class="main-wrapper">
 <div class="hero">
 <div data-w-id="e56b267a-11e2-3252-8af7-fce6c4bc89f6" class="home-hero-column-left full-width">
@@ -144,7 +144,7 @@ const tel = phoneHref(site);
 <div>Bluffton, Hilton Head Island, Okatie, Hardeeville, Ridgeland,  Pooler, Richmond Hill, and Wilmington Island.<br /></div></a></div>
 <div class="location-info-block">
 <h3 class="location-info-block-title">Hours</h3>
-<a href="tel:(321)406-1618" class="location-info-block-link w-inline-block">
+<a href={tel} class="location-info-block-link w-inline-block">
 <div>Monday-Friday: 8:00 am - 5:00 pm<br /></div></a></div>
 <div class="location-info-block">
 <h3 class="location-info-block-title">Follow Us</h3>

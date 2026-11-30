@@ -5,10 +5,12 @@
 // Converted from the live homepage 2026-11-29; dropdowns open on click (data-hover="false") at
 // every width, and the collapsed mobile menu moves into .w-nav-overlay like webflow.js does.
 // Live quirks kept: the hidden (.hide) Televet item; "How Did We do?" opens the review popup.
-// Below it: the .mobile-banner award line (live shows it on phones only, via site.css).
+// Below it, on the homepage only (banner prop): the .mobile-banner award line (phones only, via
+// site-custom.css).
 import { getSiteInfo } from "../lib/data/site";
 import { phoneHref } from "../lib/utils/phone";
 
+const { banner = false } = Astro.props as { banner?: boolean };
 const site = await getSiteInfo();
 const tel = phoneHref(site);
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
@@ -65,8 +67,7 @@ const isCurrent = (href: string) => path === href;
 <a href="/blog" {...current("/blog")} class:list={["dropdown-link w-dropdown-link", { "w--current": isCurrent("/blog") }]}>Our Blog</a>
 <a href="/policies/new-client-form" {...current("/policies/new-client-form")} class:list={["dropdown-link w-dropdown-link", { "w--current": isCurrent("/policies/new-client-form") }]}>New Client Form</a>
 <a href="/how-we-do" {...current("/how-we-do")} class:list={["dropdown-link w-dropdown-link", { "w--current": isCurrent("/how-we-do") }]}>How&#x27;d We Do?</a>
-<a href="/what-to-expect" {...current("/what-to-expect")} class:list={["dropdown-link w-dropdown-link", { "w--current": isCurrent("/what-to-expect") }]}>What to Expect</a>
-<a href="/televet" {...current("/televet")} class:list={["dropdown-link hide w-dropdown-link", { "w--current": isCurrent("/televet") }]}>Televet</a></nav></div>
+<a href="/what-to-expect" {...current("/what-to-expect")} class:list={["dropdown-link w-dropdown-link", { "w--current": isCurrent("/what-to-expect") }]}>What to Expect</a></nav></div>
 <a href="/careers" {...current("/careers")} class:list={["nav-link w-nav-link", { "w--current": isCurrent("/careers") }]}>Careers</a>
 <a href="https://fetchavetsc.vetsfirstchoice.com/" target="_blank" class="nav-link w-nav-link">Online Pharmacy</a>
 <a href="/contact-us" {...current("/contact-us")} class:list={["nav-link w-nav-link", { "w--current": isCurrent("/contact-us") }]}>Contact</a></nav>
@@ -83,8 +84,10 @@ const isCurrent = (href: string) => path === href;
 <a href="/make-an-appointment" class="nav-action-button nav-action-button-red w-inline-block">
 <div>Appointment <br />Request</div></a></div></div></div>
 <div class="w-nav-overlay" data-nav-overlay></div></div>
+{banner && (
 <div id="banner" class="mobile-banner">
 <div>Thank you for voting for us! We are very happy to share the award for &quot;Lowcountry&#x27;s best 2022 winner&quot;.</div></div>
+)}
 </header>
 
 <style>

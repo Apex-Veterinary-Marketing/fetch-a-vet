@@ -41,6 +41,10 @@ export interface Props {
   bare?: boolean;
   /** The live page's Webflow page id (<html data-wf-page>): page-scoped IX2 events need it. */
   wfPage?: string;
+  /** Homepage-only extras on live: the award banner, the FAV-member modal and the award popup. */
+  home?: boolean;
+  /** Callbar "Office Hours" link (live: #Office-Hours, "#" on blog posts). */
+  officeHref?: string;
   /** Class on <body> (the live template utility pages use "template-body"). */
   bodyClass?: string;
   /** false = no footer (and no review popup, which lives in the Webflow footer): the live staff pages have only the hidden old footer. */
@@ -53,7 +57,7 @@ export interface Props {
   breadcrumb?: string | false;
 }
 
-const { title, description, canonical, ogImage, ogImageAlt, ogType, titleTemplate = "page", noindex, schemaGraph, webPage, breadcrumb, bare = false, footer = true, headerSlidein = true, bodyClass, wfPage } = Astro.props;
+const { title, description, canonical, ogImage, ogImageAlt, ogType, titleTemplate = "page", noindex, schemaGraph, webPage, breadcrumb, bare = false, footer = true, headerSlidein = true, bodyClass, wfPage, home = false, officeHref } = Astro.props;
 const site = await getSiteInfo();
 
 // Title: see the Props doc comment above for the two modes.
@@ -176,11 +180,11 @@ const graph = normalizeIds(
       <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${site.gtmId}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
     )}
     <a class="skip-link" href="#main-content">Skip to content</a>
-    {!bare && <Header />}
+    {!bare && <Header banner={home} />}
     <main id="main-content" class:list={[{ content: !bare }]}>
       <slot />
     </main>
-    {!bare && footer && <Footer />}
+    {!bare && footer && <Footer homePopups={home} officeHref={officeHref} />}
 
     <Interactions />
     <AccessibilityWidget />

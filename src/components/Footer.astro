@@ -4,7 +4,8 @@
 // "Made with love" row, the mobile callbar, the "How Did We Do?" reputation popup (.rm-widget,
 // opened/stepped by the site's own IX2 interactions in src/scripts/ix2-lite.ts), the hidden
 // pre-opening modal, the floating Google-reviews pill, and — after the footer, as on live —
-// the "Become One of Our FAV Members" modal and the Lowcountry's Best award popup.
+// the "Become One of Our FAV Members" modal and the Lowcountry's Best award popup (homepage only,
+// homePopups prop). Blog posts link the callbar's Office Hours to "#" (officeHref prop), as on live.
 // Changed from live: the pill reads Fetch A Vet's own Google listing (site.googleWidgetId);
 // live's widget id and link point at an unrelated business. UserWay's footer embed is loaded by
 // AccessibilityWidget.astro with the same config.
@@ -18,6 +19,7 @@ import img_puppy_1 from "../assets/pages/footer/puppy-1.png";
 import img_puppy_neutral from "../assets/pages/footer/puppy-neutral.png";
 import img_puppy_sad from "../assets/pages/footer/puppy-sad.png";
 
+const { homePopups = false, officeHref = "#Office-Hours" } = Astro.props as { homePopups?: boolean; officeHref?: string };
 const site = await getSiteInfo();
 const tel = phoneHref(site);
 ---
@@ -53,7 +55,6 @@ const tel = phoneHref(site);
 <a href="https://fetchavetsc.vetsfirstchoice.com/" target="_blank" class="footer-link">Online Pharmacy</a>
 <a href="/blog" class="footer-link">What to Expect</a>
 <a href="/policies/new-client-form" class="footer-link">New Client Form</a>
-<a href="/televet" class="footer-link hide">Televet</a>
 <div class="footer-title">AAHA-AVMA Healthcare Guidelines</div>
 <a href="https://www.avma.org/resources-tools/avma-policies/aaha-avma-canine-preventive-healthcare-guidelines" target="_blank" class="footer-link">Canine  Guidelines</a>
 <a href="https://www.avma.org/resources-tools/avma-policies/aaha-avma-feline-preventive-healthcare-guidelines" target="_blank" class="footer-link">Feline  Guidelines</a></div>
@@ -74,7 +75,7 @@ const tel = phoneHref(site);
 <a href="https://www.apexveterinarymarketing.com/contact-us" target="_blank" class="inline-text-block w-inline-block">
 <div class="inline-text-block footer-link">BY VETERINARY MARKETING</div></a></div></div></div>
 <div class="callbar">
-<a href="#Office-Hours" class="callbar-link w-inline-block">
+<a href={officeHref} class="callbar-link w-inline-block">
 <div class="callbar-link-box">
 <img src="/images/pages/footer/calendar2.svg" alt="" class="callbar-icon-image" />
 <p class="callbar-text">Office Hours</p></div></a>
@@ -177,12 +178,13 @@ const tel = phoneHref(site);
 <div class="w-embed w-script"><div id="reviews-container" data-google-widget-id={site.googleWidgetId}></div></div>
 <div class="review-box-rating-2">{site.googleRating} ★★★★★</div>
 <div class="grw-text">Our Reviews</div></a></div>
+{homePopups && (
+<Fragment>
 <div class="modal-wrapper opening-soon">
 <div class="modal">
 <Image src={img_happy_removebg_preview} alt="" class="image" />
 <div class="div-block-4">
 <h2 class="section-title section-title-white"><strong>Become One of Our FAV Members</strong><br /></h2>
-<div class="text-block-6 hide">Join the Fetch a Vet family and enjoy all the benefits of convenient, compassionate and quality veterinary care right at your doorstep!, please feel free to see our Televet Plans: <a href="/televet" class="link">See Our Plans Now</a></div>
 <div class="div-block-2 grid-popup">
 <a href="https://user.petcareclub.vet/fetchavet" target="_blank" class="button button-cta pop-up w-button">Talk to a Vet Now</a>
 <a href="/make-an-appointment" class="button button-cta pop-up w-button">Schedule An Appointment</a>
@@ -194,6 +196,8 @@ const tel = phoneHref(site);
 <Image src={img_2024lcb_goldwinner} alt="" widths={[500, 800, 1080, img_2024lcb_goldwinner.width]} sizes="(max-width: 2964px) 100vw, 2964px"  /></a>
 <div data-w-id="0d9a982e-22d6-594f-baeb-ff33e3374f39" class="close-popup">
 <div class="text-block-8">X</div></div></div></div>
+</Fragment>
+)}
 
 <script>
   // Live Google rating — the same widget API the Webflow site calls (it fills #reviews-container).
