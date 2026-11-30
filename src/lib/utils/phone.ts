@@ -14,5 +14,5 @@ export function phoneHref(site: Pick<SiteInfo, "phoneNumber" | "callTrackingNumb
 /** Rewrites every tel: link inside rich-text content to the tracking number. */
 export function withTrackingPhone(html: string, site: Pick<SiteInfo, "phoneNumber" | "callTrackingNumber">) {
   const href = phoneHref(site);
-  return href ? html.replace(/href="tel:[^"]*"/g, `href="${href}"`) : html;
+  return href ? html.replace(/href="tel:[^"]*"/gi, `href="${href}"`) : html;
 }
