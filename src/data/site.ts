@@ -119,7 +119,7 @@ export const siteInfo: SiteInfo = {
   googleRating: 4.8,
   googleWidgetId: "ChIJZTamrWGJ-4gR3hKdv3OQXT4",
   cityState: "Bluffton, SC",
-  url: "https://www.fetchavet.com",
+  url: "https://fetchavet.com",
   logoColor: "/images/pages/header/logo.svg",
   gtmId: "GTM-P943ZN8",
   pharmacyUrl: "https://fetchavetsc.vetsfirstchoice.com/",
